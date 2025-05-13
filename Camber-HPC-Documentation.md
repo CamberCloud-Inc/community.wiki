@@ -73,8 +73,8 @@ We aim to support the following research applications and provide build scripts,
 
 ### ChaNGA
 
-- Add build scripts and instructions
-- List required environment modules
+- Add build scripts and instructions [see Quick Start](https://github.com/CamberCloud-Inc/internal/wiki/Quick-Start-for--ChaNGa-and-other-Charm-jobs)
+- No modules needed -- default compilers all work
 - Document known compatibility issues  
   - Example: `cpu-bind=none` and `cpus-per-task=1` (see wiki)
 - Quick start:  
