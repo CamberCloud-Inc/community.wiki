@@ -76,7 +76,7 @@ Use which mail to confirm the path of the mail tool.
 Restart SLURM Controller
 
 sudo systemctl restart slurmctld.
-Only Head Node Needs Restart: SLURM controller runs only on the head node.
+Only Head Node Needs Restart.SLURM controller runs only on the head node.
 
 Login Node Mail: Configure mail identically if sending mail directly from login node.
 
