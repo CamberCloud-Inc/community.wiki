@@ -24,7 +24,7 @@ Go to [Google Admin Console](https://admin.google.com/)
 
 Navigate to:
 
-Apps > Google Workspace > Gmail > Routing > SMTP Relay Service
+Apps > Google Workspace > Gmail > Routing > SMTP Relay Service https://admin.google.com/ac/apps/gmail/routing
 
 Add a new SMTP Relay:
 
