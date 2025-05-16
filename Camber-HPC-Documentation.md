@@ -99,6 +99,8 @@ We aim to support the following research applications and provide build scripts,
 - Guidance on using scratch space efficiently
 - Document any performance tips or benchmarks
 
+### Gromacs
+
 ---
 
 ## Rollout Plan
