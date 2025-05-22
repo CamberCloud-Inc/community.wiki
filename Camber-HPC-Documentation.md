@@ -103,6 +103,12 @@ We aim to support the following research applications and provide build scripts,
 
 ---
 
+### Miscellaneous
+
+* Mail notifications are available
+
+---
+
 ## Rollout Plan
 
 1. Make POC cluster usable for supported codes
@@ -118,6 +124,5 @@ We aim to support the following research applications and provide build scripts,
 - What’s needed to make the offering ready for broader adoption?
 - Are current node/queue sizes adequate for initial use?
 - What additional system-wide modules should be installed?
-- Mail notifications should be set up
 
 ---
