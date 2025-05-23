@@ -2,7 +2,7 @@
 
 This document outlines the end-to-end process for enabling SLURM job email notifications in the CamberCloud HPC cluster, which is hosted on AWS and uses Google Workspace (Gmail) for email delivery.
 
-Overview:
+### Overview
 
 Cluster Location: AWS (Amazon EC2)
 
@@ -16,7 +16,7 @@ Relay Host: smtp-relay.gmail.com
 
 
 
-1. Google Workspace Configuration
+### 1. Google Workspace Configuration
 
 Step 1: Set up SMTP Relay in Google Admin
 
@@ -40,7 +40,7 @@ Save
 
 
 
-2. EC2 Node Preparation (Head & Login Nodes)
+### 2. EC2 Node Preparation (Head & Login Nodes)
 
 Step 1: Install Mail Tool
 
@@ -60,11 +60,11 @@ Set appropriate permissions:
 chmod 644 /etc/mail.rc
 
 
-Step 3: Test Mail
+3. Test Mail
 
 echo "Test email from SLURM node" | mail -s "SLURM Test" youruser@cambercloud.com
 
-3. SLURM Configuration (on Head Node)
+### 3. SLURM Configuration (on Head Node)
 
 Edit /etc/slurm/slurm.conf:
 
@@ -80,7 +80,7 @@ Only Head Node Needs Restart.SLURM controller runs only on the head node.
 
 Login Node Mail: Configure mail identically if sending mail directly from login node.
 
-4. SLURM Job Script Example
+### 4. SLURM Job Script Example
 
 #!/bin/bash
 #SBATCH --job-name=example
@@ -92,6 +92,8 @@ srun hostname
 
 If MailDomain is configured, you can also write:
 
+```
 #SBATCH --mail-user=youruser
+```
 
 SLURM will expand it to youruser@cambercloud.com.
