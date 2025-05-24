@@ -11,7 +11,7 @@ Run gromacs on cpu node
    #SBATCH --job-name=sim_run
    #SBATCH --partition=cpu-queue
    #SBATCH --nodes=1
-   #SBATCH --time=00:10:00
+   #SBATCH --time=01:00:00
    #SBATCH --nodelist=cpu-queue-dy-c5x4-[1-20]
    #SBATCH --output=sim_run_%j.out
    #SBATCH --error=sim_run_%j.err
