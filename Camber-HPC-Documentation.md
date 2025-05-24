@@ -101,6 +101,9 @@ We aim to support the following research applications and provide build scripts,
 
 ### Gromacs
 
+[instruction](https://github.com/CamberCloud-Inc/community/wiki/Running-Gromacs.md)
+
+
 ---
 
 ### Miscellaneous
