@@ -33,10 +33,60 @@ This document outlines the current status and future development goals for the C
 
 ## User Management
 
+### User Provisioning
 - Script uploaded to S3 for provisioning
 - Users can be added through a partially automated process
 - Each user is provisioned with a home and scratch directory
 - Cron job runs every 5 minutes for updates
+
+### SSH Key Management
+
+The Camber Cloud web portal provides a secure interface for managing SSH keys used to access the cluster. Users can generate new key pairs or add existing public keys through the portal.
+
+### SSH Key Setup Process
+
+1. **Option A: Generate New Key Pair**
+   - Log in to the Camber Cloud web portal
+   - Navigate to Profile > Security and Access > SSH Keys
+   - Click "Generate New Key"
+   - Download the private key file (.pem) immediately
+     - IMPORTANT: This is your only chance to download the private key
+   - The public key is automatically registered with the cluster
+
+2. **Option B: Use Existing Key Pair**
+   - First, ensure you have an existing SSH key pair on your machine
+     ```bash
+     # Generate using ED25519:
+     ssh-keygen -t ed25519
+     
+     # Or using RSA:
+     ssh-keygen -t rsa
+     ```
+   - Log in to the web portal
+   - Click "Add new key"
+   - Enter a descriptive name
+   - Copy and paste the contents of your PUBLIC key file (*.pub)
+     - For ED25519: `~/.ssh/id_ed25519.pub`
+     - For RSA: `~/.ssh/id_rsa.pub`
+   - Submit the form
+
+3. **Connecting to the Cluster**
+   ```bash
+   # If using a generated key from Option A:
+   ssh -i /path/to/downloaded/private-key.pem user@hpc.cambercloud.com
+
+   # If using existing key from Option B:
+   ssh -i ~/.ssh/id_ed25519 user@hpc.cambercloud.com  # for ED25519
+   # or
+   ssh -i ~/.ssh/id_rsa user@hpc.cambercloud.com      # for RSA
+   ```
+
+### Important Security Notes
+- The private key MUST be kept secure on your local machine
+- Only the public key should ever be uploaded to the portal
+- You cannot access the cluster without the corresponding private key
+- If you lose your private key, you'll need to generate a new key pair
+- Supported key formats: ssh-ed25519 and ssh-rsa
 
 ### Storage
 
@@ -61,9 +111,6 @@ We are currently building a development cluster that will support:
 - Integration with **Stash** for data access and management
 - **Job monitoring** via the Camber app
 - **Billing integration**
-- **Web-based user management** for:
-  - Self-managed user access
-  - SSH key pair generation and uploads
 
 ---
 
