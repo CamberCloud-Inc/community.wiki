@@ -155,6 +155,11 @@ We aim to support the following research applications and provide build scripts,
 
 [Instructions for running LAMMPS](https://github.com/CamberCloud-Inc/community/wiki/Running-LAMMPS)
 
+### OpenFOAM
+
+[Instructions for running OpenFOAM](https://github.com/CamberCloud-Inc/community/wiki/Running-OpenFOAM.md)
+
+
 ---
 
 ### Miscellaneous
